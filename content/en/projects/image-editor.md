@@ -17,11 +17,11 @@ repository: https://github.com/Anu3ev/image-editor
 demo: https://anu3ev.github.io/image-editor/
 results:
   - value: "3,000+"
-    label: "active inSales clients use the infographic editor built on this library"
+    label: "active inSales clients use the infographic editor built on top of this library"
   - value: ">2×"
     label: faster image loading after the move away from base64
   - value: "3,300+"
-    label: "automated Jest and Playwright tests keep the library stable"
+    label: "automated Jest and Playwright tests keep the library stable and reliable"
 ---
 ## The problem
 
@@ -35,7 +35,7 @@ The library is published on npm as [`@anu3ev/fabric-image-editor`](https://www.n
 
 I’m the author and maintainer of the library. I started working on it in December 2024. I used AI agents from the start, but the key things stayed with me: the architecture, the public API and code review. I wrote the code and the tests. I also set up the build, CI, npm releases and the deployment of the demo to GitHub Pages.
 
-I published the first version of the package to npm on 23 May 2025. A week later, on 30 May, the infographic editor built on it went to production at inSales behind a feature flag. In total, I have published more than 240 versions of the package to npm. I have since left inSales, and I still maintain the library.
+I published the first version of the package to npm on 23 May 2025. A week later, on 30 May, the infographic editor built on top of it went to production at inSales behind a feature flag. In total, I have published more than 240 versions of the package to npm. I have since left inSales, and I still maintain the library.
 
 ## What I built
 
@@ -154,11 +154,11 @@ For interactive actions, checking only the final state isn’t enough: some bugs
 ## Results
 
 - The library became the foundation of the inSales infographic editor, which more than 3,000 active clients use. It also became a separate project of my own, and I’m still developing it today.
-- The first version of the infographic editor built on the library went to production at inSales behind a feature flag on 30 May 2025.
+- The first version of the infographic editor built on top of the library went to production at inSales behind a feature flag on 30 May 2025.
 - After the move away from base64, images load more than twice as fast.
-- More than 3,300 automated Jest and Playwright tests keep the library stable.
+- More than 3,300 automated Jest and Playwright tests keep the library stable and reliable.
 - From 27 October to 25 November 2026 the package was downloaded from npm more than 2,000 times. As of 26 November 2026, the repository has 21 stars and 6 forks on GitHub.
 
 ## Where to try it
 
-You can try the library in the [public demo](https://anu3ev.github.io/image-editor/): it calls the same public methods as any app built on the library. The source code and documentation are in the [GitHub repository](https://github.com/Anu3ev/image-editor), and the package can be installed from [npm](https://www.npmjs.com/package/@anu3ev/fabric-image-editor).
+You can try the library in the [public demo](https://anu3ev.github.io/image-editor/): it calls the same public methods as any app built on top of the library. The source code and documentation are in the [GitHub repository](https://github.com/Anu3ev/image-editor), and the package can be installed from [npm](https://www.npmjs.com/package/@anu3ev/fabric-image-editor).
