@@ -17,7 +17,7 @@ repository: https://github.com/Anu3ev/image-editor
 demo: https://anu3ev.github.io/image-editor/
 results:
   - value: "3 000+"
-    label: "активных клиентов inSales пользуются редактором инфографики, который работает на этой библиотеке"
+    label: "активных клиентов inSales пользуются редактором инфографики, основой для которого стала эта библиотека"
   - value: ">2×"
     label: быстрее загружаются изображения после отказа от base64
   - value: "3 300+"

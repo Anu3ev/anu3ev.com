@@ -7,7 +7,7 @@ published: true
 cover: /images/work/product-image-editor/background-panel.webp
 coverAlt: "The inSales image editor with the Background panel open: ready-made backgrounds in the Color, Gradient, Space and Texture sections, and a selected sneaker photo on a blue background in the working area"
 category: Browser editors
-year: Mar 2025 – Sep 2026
+year: Dec 2024 – Sep 2026
 context: inSales
 role: "Owned the editor as a product, from the first prototype to the rollout to all stores"
 stack: [Vue 3, TypeScript, FabricJS, Composition API, SCSS, Mixpanel]
@@ -32,7 +32,7 @@ Size wasn’t the only problem. To sell more, merchants add infographics to thei
 
 inSales had no real tool for preparing such images. The product page only had a simple CropperJS cropping tool, which I had also built earlier. It could crop a photo to the right ratio, but it couldn’t add text or a shape. So merchants prepared marketplace images on their own. In January 2025 our designer found out how they did it: some had a separate employee for this, others ordered images from freelancers, and still others paid for services like MPCard, an online infographic builder for marketplace sellers, up to about $110 a month.
 
-On 14 January 2025 the inSales team that works on marketplaces sent us a task: merchants need an editor right on the product page. In it, a merchant should be able to choose the image size for a marketplace, remove the background, add text and shapes from ready-made templates, and save the result.
+In December 2024 the inSales team that works on marketplaces sent us a task: merchants need an editor right on the product page. In it, a merchant should be able to choose the image size for a marketplace, remove the background, add text and shapes from ready-made templates, and save the result.
 
 ## My role
 
