@@ -42,7 +42,7 @@ Every week I ran a meeting about the editor: I invited the participants, and aft
 
 Many of the editor’s use cases weren’t described in the task, so I designed their logic myself: keyboard shortcuts, selecting objects with Ctrl held down and other things people are used to in editors like Canva.
 
-The editor has two parts. I moved everything that happens on the canvas (objects, the change history, basic editing operations) into the library: inside one Vue component this logic is hard to test and can’t be reused. I started writing the library in March 2025 specifically for this editor. This case study is about the second part, the Vue app on top of the library: the interface, saving, the AI features and everything that happens between clicking the edit button and a saved product page.
+The editor has two parts. I moved everything that happens on the canvas (objects, the change history, basic editing operations) into the library: inside one Vue component this logic is hard to test and can’t be reused. I started writing the library in December 2024 specifically for this editor. This case study is about the second part, the Vue app on top of the library: the interface, saving, the AI features and everything that happens between clicking the edit button and a saved product page.
 
 ## What I built
 
