@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 /** Separate SSG export from scripts/serve-pagination-fixture.ts; it is not the configured baseURL. */
 const fixtureOrigin = 'http://127.0.0.1:4174'

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { CHRISTMAS_THEME } from '~~/shared/christmas-theme'
+
 const { copy, locale, localePath, alternatePath } = useLocale()
 </script>
 
@@ -13,6 +15,7 @@ const { copy, locale, localePath, alternatePath } = useLocale()
         :lang="locale === 'en' ? 'ru' : 'en'"
         :hreflang="locale === 'en' ? 'ru' : 'en'"
       >{{ locale === 'en' ? 'RU' : 'EN' }}</NuxtLink>
+      <ChristmasToggle v-if="CHRISTMAS_THEME.isActive" />
       <ThemeToggle />
     </div>
   </header>

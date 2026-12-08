@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { readContentInventory } from '../../scripts/lib/content'
 
 const engine = readContentInventory().projects.find(({ metadata }) => metadata.slug === 'image-editor' && metadata.locale === 'en')?.metadata

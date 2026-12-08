@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { formatMonth } from '../../shared/page-content'
 import { readContentInventory } from '../../scripts/lib/content'
 

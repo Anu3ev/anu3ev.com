@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { IN_SEASON_DAY, expect, test, type Page } from './fixtures'
 
 /** These are the owner's actual design frames, rather than inferred desktop-to-mobile sizes. */
 const frames = [
@@ -149,15 +149,19 @@ test.describe('touch navigation', () => {
     await expect(page.getByRole('searchbox').first()).toHaveCSS('font-size', '16px')
   })
 
-  test('the topbar language link and theme switch share one centre line', async ({ page }) => {
-    await page.goto('/')
-    const controls = page.locator('.topbar-controls')
-    const centres = await Promise.all(['.language-link', 'button'].map(async (selector) => {
-      const box = await controls.locator(selector).boundingBox()
-      if (!box) throw new Error(`The topbar must show ${selector}`)
-      return box.y + box.height / 2
-    }))
-    for (const centre of centres) expect(Math.abs(centre - centres[0]!)).toBeLessThanOrEqual(1)
+  test.describe('in the Christmas season', () => {
+    test.use({ calendarDay: IN_SEASON_DAY })
+
+    test('the topbar language link, holiday switch and theme switch share one centre line', async ({ page }) => {
+      await page.goto('/')
+      const controls = page.locator('.topbar-controls')
+      const centres = await Promise.all(['.language-link', '.christmas-switch', '.theme-switch'].map(async (selector) => {
+        const box = await controls.locator(selector).boundingBox()
+        if (!box) throw new Error(`The topbar must show ${selector}`)
+        return box.y + box.height / 2
+      }))
+      for (const centre of centres) expect(Math.abs(centre - centres[0]!)).toBeLessThanOrEqual(1)
+    })
   })
 
   test('an article ends with the author card instead of an empty band', async ({ page }) => {
@@ -199,8 +203,9 @@ for (const frame of frames) {
 
 test('the theme switch centres both icons in its track', async ({ page }) => {
   await page.goto('/')
-  const track = await page.getByRole('switch').boundingBox()
-  const icons = await page.getByRole('switch').locator('svg').evaluateAll(nodes => nodes.map((node) => {
+  const themeSwitch = page.getByRole('switch', { name: 'Dark theme', exact: true })
+  const track = await themeSwitch.boundingBox()
+  const icons = await themeSwitch.locator('svg').evaluateAll(nodes => nodes.map((node) => {
     const box = node.getBoundingClientRect()
     return box.top + box.height / 2
   }))

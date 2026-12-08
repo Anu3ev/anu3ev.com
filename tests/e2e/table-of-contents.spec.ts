@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 /** Long reads of both kinds carry the same outline. */
 const longReads = ['/work/product-image-editor/', '/blog/vue-3-proxy-deep-comparison/'] as const
