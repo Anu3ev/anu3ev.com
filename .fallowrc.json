@@ -1,6 +1,7 @@
 {
   "entry": [
-    "app/assets/theme-init.js"
+    "app/assets/theme-init.js",
+    "app/assets/christmas-init.js"
   ],
   "ignoreDependencies": [
     "vue-tsc"
@@ -77,7 +78,8 @@
           "tests",
           "app",
           "shared",
-          "tooling"
+          "tooling",
+          "assets"
         ]
       },
       {

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 
 /** Reads the bar's fill as the horizontal scale of its inner line. */
 async function readProgress(page: Page) {

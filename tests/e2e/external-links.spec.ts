@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { readContentInventory } from '../../scripts/lib/content'
 import { createPublicPaths } from '../../scripts/lib/routes'
 

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import { readContentInventory } from '../../scripts/lib/content'
 
 /** The longest skill list proves both the card limit and the complete case list. */

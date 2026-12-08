@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from './fixtures'
 import { readContentInventory } from '../../scripts/lib/content'
 import pages from '../../content/settings/pages.json' with { type: 'json' }
 

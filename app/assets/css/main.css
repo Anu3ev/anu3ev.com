@@ -19,6 +19,13 @@
   --soft-accent: #202c45;
   --cover-fill: #547bc5;
   --cover-light: #a9c4f5;
+  --garland-wire: #3d352e;
+  --garland-bulb: #fff3cf;
+  --garland-bulb-edge: transparent;
+  --garland-glow: #ffbe5c;
+  --garland-glow-opacity: .9;
+  --garland-shine-opacity: 0;
+  --snow-color: #ffffff;
   background: var(--canvas);
   color: var(--text);
   font-family: var(--font-sans);
@@ -41,6 +48,12 @@
   --line: #d5dce8;
   --control-line: #7d8aa1;
   --soft-accent: #e2eafb;
+  --garland-wire: #c4cad4;
+  --garland-bulb: #f0b23e;
+  --garland-bulb-edge: #b47a1f;
+  --garland-glow-opacity: 0;
+  --garland-shine-opacity: 1;
+  --snow-color: #8aa0c8;
 }
 
 /*
@@ -120,6 +133,15 @@ h1, h2, h3, p, li, dd { text-wrap: pretty; }
 :root:not([data-theme='light']) .theme-switch svg:last-child, :root[data-theme='light'] .theme-switch svg:first-child { color: var(--accent-ink); }
 @media (hover: hover) { .theme-switch:hover { border-color: var(--accent); } }
 .theme-switch:disabled { cursor: wait; }
+/* Holiday decorations switch: shown only while the Christmas theme is in season. Like the theme switch, the knob follows <html> (data-christmas), so it is right before hydration. */
+.christmas-switch { position: relative; display: none; flex: none; width: 56px; height: 32px; margin-left: var(--space-2); padding: 0; border: 1px solid var(--control-line); border-radius: 16px; background: var(--surface); color: var(--subtle); }
+:root[data-christmas] .christmas-switch { display: inline-flex; }
+.christmas-switch::before { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 12px; transition: transform .2s, background-color .2s; }
+.christmas-switch svg { position: absolute; top: 6px; left: 6px; width: 18px; height: 18px; transition: transform .2s, color .2s; }
+:root[data-christmas='on'] .christmas-switch::before { transform: translateX(24px); background: var(--accent); }
+:root[data-christmas='on'] .christmas-switch svg { transform: translateX(24px); color: var(--accent-ink); }
+@media (hover: hover) { .christmas-switch:hover { border-color: var(--accent); } }
+.christmas-switch:disabled { cursor: wait; }
 /* Reading progress for cases and articles: a hairline across the top of the screen, above the topbar. */
 .reading-progress { position: fixed; z-index: 40; inset: env(safe-area-inset-top, 0px) 0 auto; height: 3px; pointer-events: none; }
 .reading-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; }
@@ -482,6 +504,34 @@ h1, h2, h3, p, li, dd { text-wrap: pretty; }
   .table-of-contents:not([data-hydrated]) summary { border-bottom: 0; }
   .table-of-contents:not([data-hydrated]) summary::after { transform: translateY(-2px) rotate(45deg); }
 }
+
+/*
+ * Christmas theme (shared/christmas-theme.ts). Snow sits under all content: the page background is painted on :root, so z-index -1 stays above it.
+ * The garland sits above the sidebar and below the phone tab bar. Each layer fades on its own: a shared fading wrapper would lift the snow above the text.
+ * Only tokens change with the theme, so a theme click never redraws the garland.
+ */
+.christmas-snow { display: none; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.christmas-garland { position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+:root[data-christmas] .christmas-snow { display: block; }
+.christmas-snow, .christmas-garland { transition: opacity .3s, visibility 0s; }
+:root[data-christmas='off'] :is(.christmas-snow, .christmas-garland) { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+:root[data-christmas='off'] .christmas-garland * { animation-play-state: paused; }
+.christmas-wire { fill: none; stroke: var(--garland-wire); stroke-width: 1.8; transition: stroke .2s; }
+.christmas-halo { opacity: var(--garland-glow-opacity); transition: opacity .2s; }
+.christmas-halo-stop { stop-color: var(--garland-glow); }
+.christmas-bulb { fill: var(--garland-bulb); stroke: var(--garland-bulb-edge); stroke-width: .8; transition: fill .2s, stroke .2s; }
+.christmas-shine { fill: #ffffff; opacity: var(--garland-shine-opacity); transition: opacity .2s; }
+.christmas-strand { transform-box: fill-box; transform-origin: top center; }
+/* Motion only for people who did not ask to reduce it: the global reset below shortens an infinite animation, which would turn the flicker into flashing. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-theme='light']) .christmas-light .christmas-halo { animation: christmas-flicker 3.6s ease-in-out infinite alternate; }
+  :root:not([data-theme='light']) .christmas-phase-1 .christmas-halo { animation-delay: -1.2s; }
+  :root:not([data-theme='light']) .christmas-phase-2 .christmas-halo { animation-delay: -2.4s; }
+  .christmas-strand { animation: christmas-sway 5s ease-in-out var(--sway-delay, 0s) infinite alternate; }
+}
+@keyframes christmas-flicker { from { opacity: .55; } to { opacity: .95; } }
+@keyframes christmas-sway { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+@media print, (forced-colors: active) { .christmas-snow, .christmas-garland { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }

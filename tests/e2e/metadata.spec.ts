@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 import sharp from 'sharp'
 import { readContentInventory } from '../../scripts/lib/content'
 import { typesetSettings } from '../../shared/typography'

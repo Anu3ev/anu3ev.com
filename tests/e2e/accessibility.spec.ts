@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { IN_SEASON_DAY, expect, test } from './fixtures'
 import { readContentInventory } from '../../scripts/lib/content'
+
+/** Checked in season: the holiday switch, the snow and the garland must keep every page accessible and within 320 px. */
+test.use({ calendarDay: IN_SEASON_DAY })
 
 const inventory = readContentInventory()
 const project = inventory.projects.find(document => document.isPublic && document.metadata.locale === 'en')

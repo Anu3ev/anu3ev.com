@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './fixtures'
 
 test('real generated pagination keeps 10 articles and preserves search through a direct second-page reload', async ({ page, request }) => {
   await page.goto('http://127.0.0.1:4174/blog')
