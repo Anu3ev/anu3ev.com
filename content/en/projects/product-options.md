@@ -51,7 +51,7 @@ The price is recalculated when the buyer changes the variant or the chosen optio
 
 ### A cart line combines the variant and its options
 
-For the cart to tell lines of one variant apart, the chosen options had to be sent together with the variant ID. On 25 October 2023 the backend developer and I agreed on the data format. He suggested two formats. The first was a new `accessoriable_variant_ids` structure that lists, for each variant, its cart lines with the IDs of the chosen options and the quantity. The second was the format that the `/cart_items_with_accessories` method already accepted: an `order_lines` array with a `variant_id` and a list of `accessory_value_ids` for each line.
+For the cart to distinguish lines of one variant, the chosen options had to be sent together with the variant ID. On 25 October 2023 the backend developer and I agreed on the data format. He suggested two formats. The first was a new `accessoriable_variant_ids` structure that lists, for each variant, its cart lines with the IDs of the chosen options and the quantity. The second was the format that the `/cart_items_with_accessories` method already accepted: an `order_lines` array with a `variant_id` and a list of `accessory_value_ids` for each line.
 
 I chose the first: it’s easier to handle on the backend, and it goes in the same cart request, `/front_api/cart`, as the existing `variant_ids` list. The same day we found that Rails, the framework the inSales backend is built on, didn’t parse the array of option IDs in this request’s parameters. So we started sending option IDs as an object that maps each ID to a quantity: `"accessory_value_ids": { "4097249": 1 }`. This format also makes it possible to send a separate quantity for each option in the future.
 
