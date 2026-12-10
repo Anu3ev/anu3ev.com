@@ -18,6 +18,18 @@ interface Flake {
   phase: number
 }
 
+/** A new flake at a random place inside `width` × `height`. */
+function createFlake({ width, height }: { width: number, height: number }): Flake {
+  return {
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: 0.8 + Math.random() * 1.8,
+    speed: 0.25 + Math.random() * 0.5,
+    alpha: 0.25 + Math.random() * 0.5,
+    phase: Math.random() * Math.PI * 2
+  }
+}
+
 /**
  * Draws falling snow on `canvas` while `isOn` is true. The loop stops when the decorations are off, the tab is hidden
  * or the visitor prefers reduced motion (then one still frame is drawn). The flake colour comes from the
@@ -27,41 +39,46 @@ interface Flake {
 export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasElement | null>>, isOn: Ref<boolean | null> }) {
   const reducedMotion = import.meta.client ? matchMedia('(prefers-reduced-motion: reduce)') : null
   let flakes: Flake[] = []
+  let size = { width: 0, height: 0 }
   let colour = ''
   let frame = 0
   let lastTime = 0
+  /** The time of the last moving frame; still frames reuse it, so stopping or resizing never shifts the snow sideways. */
+  let swayTime = 0
   let themeObserver: MutationObserver | undefined
+  let canvasObserver: ResizeObserver | undefined
   let isStarted = false
 
-  /** Fits the canvas to the window and creates a flake set for its area. */
+  /**
+   * Fits the canvas bitmap to the canvas's own CSS size. CSS gives the canvas the large viewport height (`lvh`), so a
+   * phone browser hiding or showing its address bar during a scroll does not resize it; only a real size change, such
+   * as a rotation, does. Even then no flake moves or disappears: a larger area gets new flakes, a smaller one keeps
+   * them all, so the count never exceeds what the largest size seen needs.
+   */
   function resize() {
     const element = canvas.value
     if (!element) return
 
     const pixelRatio = Math.min(MAX_PIXEL_RATIO, devicePixelRatio || 1)
-    const { innerWidth: width, innerHeight: height } = window
+    const { clientWidth: width, clientHeight: height } = element
     element.width = Math.round(width * pixelRatio)
     element.height = Math.round(height * pixelRatio)
     element.getContext('2d')?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 
     const flakeArea = width <= PHONE_BREAKPOINT ? PHONE_FLAKE_AREA : FLAKE_AREA
-    flakes = Array.from({ length: Math.round(width * height / flakeArea) }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: 0.8 + Math.random() * 1.8,
-      speed: 0.25 + Math.random() * 0.5,
-      alpha: 0.25 + Math.random() * 0.5,
-      phase: Math.random() * Math.PI * 2
-    }))
-    paint({ time: performance.now(), step: 0 })
+    const missing = Math.round(width * height / flakeArea) - flakes.length
+    const kept = flakes.map(flake => ({ ...flake, x: flake.x % width }))
+    flakes = [...kept, ...Array.from({ length: Math.max(0, missing) }, () => createFlake({ width, height }))]
+    size = { width, height }
+    paint({ step: 0 })
   }
 
   /** Draws one frame; `step` is how many 60 fps frames passed, 0 for a still frame. */
-  function paint({ time, step }: { time: number, step: number }) {
+  function paint({ step }: { step: number }) {
     const painter = canvas.value?.getContext('2d')
     if (!painter) return
 
-    const { innerWidth: width, innerHeight: height } = window
+    const { width, height } = size
     painter.clearRect(0, 0, width, height)
     painter.fillStyle = colour
     for (const flake of flakes) {
@@ -70,7 +87,7 @@ export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasE
 
       painter.globalAlpha = flake.alpha
       painter.beginPath()
-      painter.arc(flake.x + Math.sin(time / 1800 + flake.phase) * 8, flake.y, flake.radius, 0, Math.PI * 2)
+      painter.arc(flake.x + Math.sin(swayTime / 1800 + flake.phase) * 8, flake.y, flake.radius, 0, Math.PI * 2)
       painter.fill()
     }
     painter.globalAlpha = 1
@@ -78,7 +95,8 @@ export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasE
 
   /** One animation frame; it schedules the next one until `sync` cancels the loop. */
   function tick(time: number) {
-    paint({ time, step: lastTime ? (time - lastTime) / FRAME_MS : 0 })
+    swayTime = time
+    paint({ step: lastTime ? (time - lastTime) / FRAME_MS : 0 })
     lastTime = time
     frame = requestAnimationFrame(tick)
   }
@@ -90,7 +108,7 @@ export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasE
     lastTime = 0
     if (!isOn.value || document.hidden) return
     if (reducedMotion?.matches) {
-      paint({ time: performance.now(), step: 0 })
+      paint({ step: 0 })
       return
     }
 
@@ -100,7 +118,7 @@ export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasE
   /** The canvas cannot read CSS tokens itself, so the colour is copied from the root element. */
   function readColour() {
     colour = getComputedStyle(document.documentElement).getPropertyValue('--snow-color').trim()
-    if (!frame) paint({ time: performance.now(), step: 0 })
+    if (!frame) paint({ step: 0 })
   }
 
   /** Sizes the canvas and adds the listeners once the season state is known; out of season it never runs. */
@@ -112,7 +130,10 @@ export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasE
     resize()
     themeObserver = new MutationObserver(readColour)
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    window.addEventListener('resize', resize, { passive: true })
+    if (canvas.value) {
+      canvasObserver = new ResizeObserver(resize)
+      canvasObserver.observe(canvas.value)
+    }
     document.addEventListener('visibilitychange', sync)
     reducedMotion?.addEventListener('change', sync)
   }
@@ -130,7 +151,7 @@ export function useSnowfall({ canvas, isOn }: { canvas: Readonly<Ref<HTMLCanvasE
   onBeforeUnmount(() => {
     cancelAnimationFrame(frame)
     themeObserver?.disconnect()
-    window.removeEventListener('resize', resize)
+    canvasObserver?.disconnect()
     document.removeEventListener('visibilitychange', sync)
     reducedMotion?.removeEventListener('change', sync)
   })

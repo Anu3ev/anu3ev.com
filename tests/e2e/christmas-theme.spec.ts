@@ -148,4 +148,27 @@ test.describe('in the Christmas season', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false)
     })
   }
+
+  test('the snow stays in place when a phone browser shows or hides its address bar', async ({ page }) => {
+    // A still frame makes the snow comparable; the address bar is imitated by making the window 60 px shorter.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 402, height: 874 })
+    await page.goto('/')
+    const snow = page.locator('.christmas-snow')
+    await expect(snow).toBeVisible()
+
+    /** A SHA-256 fingerprint of the top 600 CSS pixels of the snow, which stay on screen with or without the address bar. */
+    const readTopSnow = () => snow.evaluate(async (canvas: HTMLCanvasElement) => {
+      const scale = canvas.width / canvas.clientWidth
+      const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, Math.round(600 * scale)).data
+      const digest = await crypto.subtle.digest('SHA-256', pixels)
+
+      return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('')
+    })
+    const before = await readTopSnow()
+
+    await page.setViewportSize({ width: 402, height: 814 })
+    await page.waitForTimeout(300)
+    expect(await readTopSnow()).toBe(before)
+  })
 })

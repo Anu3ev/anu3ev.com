@@ -510,7 +510,8 @@ h1, h2, h3, p, li, dd { text-wrap: pretty; }
  * The garland sits above the sidebar and below the phone tab bar. Each layer fades on its own: a shared fading wrapper would lift the snow above the text.
  * Only tokens change with the theme, so a theme click never redraws the garland.
  */
-.christmas-snow { display: none; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+/* The snow takes the large viewport height (lvh), which stays the same while a phone browser hides or shows its address bar during a scroll, so the snow never resizes or jumps. vh is the fallback for older browsers. */
+.christmas-snow { display: none; position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 .christmas-garland { position: absolute; top: 0; left: 0; z-index: 2; overflow: hidden; pointer-events: none; }
 :root[data-christmas] .christmas-snow { display: block; }
 .christmas-snow, .christmas-garland { transition: opacity .3s, visibility 0s; }
