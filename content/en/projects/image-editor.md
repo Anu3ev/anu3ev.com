@@ -25,7 +25,7 @@ results:
 ---
 ## The problem
 
-At inSales, an e-commerce platform, I built an [infographic editor for product photos](/work/product-image-editor/): a tool that helps merchants prepare product photos for marketplaces right on the product page. With it, a merchant can add text and shapes to a photo, remove the background or apply a ready-made template. This editor needed canvas logic: different types of objects and their transforms, a change history, templates, image import and export. The easiest option would have been to write this logic inside the editor’s Vue component. But together these parts made up a separate system, and inside one Vue component it would have been hard to test and impossible to reuse. So I wrote it from scratch as a separate TypeScript library on top of FabricJS, a library for working with objects on an HTML canvas.
+At inSales, an e-commerce platform, I built an [infographic editor for product photos](/work/product-image-editor/): a tool that helps merchants prepare product photos for marketplaces right on the product page. With it, a merchant can add text and shapes to a photo, remove the background or apply a ready-made template. This editor needed canvas logic: different types of objects and their transforms, a change history, templates, image import and export. The easiest option would have been to write this logic inside the editor’s Vue component. But together these parts formed a separate system, and inside one Vue component it would have been hard to test and impossible to reuse. So I wrote it from scratch as a separate TypeScript library on top of FabricJS, a library for working with objects on an HTML canvas.
 
 The main difficulty was that the parts of an image editor all depend on each other: images, text, shapes, layers, the change history, templates and snapping. Snapping means that an object aligns with neighboring objects while the user drags it. The same object could be created, copied, grouped, taken from a template, restored from a saved editor state or brought back with undo. In each of these cases it had to behave the same way.
 
@@ -35,7 +35,7 @@ The library is published on npm as [`@anu3ev/fabric-image-editor`](https://www.n
 
 I’m the author and maintainer of the library. I started working on it in December 2024. I used AI agents from the start, but the key things stayed with me: the architecture, the public API and code review. I wrote the code and the tests. I also set up the build, CI, npm releases and the deployment of the demo to GitHub Pages.
 
-I published the first version of the package to npm on 23 May 2025. A week later, on 30 May, the infographic editor built on top of it went to production at inSales behind a feature flag. In total, I have published more than 240 versions of the package to npm. I have since left inSales, and I still maintain the library.
+I published the first version of the package to npm on 23 May 2025. A week later, on 30 May, the infographic editor built on top of it went to production at inSales behind a feature flag. In total, I have published more than 240 versions of the package to npm. I no longer work at inSales, though I still maintain this library.
 
 ## What I built
 
@@ -67,7 +67,7 @@ For the same reason, the library contains no AI models and makes no calls to AI 
 
 An object can get into the editor in several ways: it can be created, imported from a file, pasted from the clipboard, taken from a template, restored from a saved editor state or brought back with undo. In each case the object has to keep the standard FabricJS properties and the library’s own data: IDs, the lock state, the styles of individual parts of the text and the links between nested objects.
 
-If the library’s data is lost in even one of these cases, the editor can no longer handle the object correctly. This happened with copying. While testing the first version of the infographic editor, a QA engineer found a bug: a copied SVG image couldn’t be deleted. In FabricJS an SVG image is a group of objects. The library used the `format` property to tell it apart from a regular group, which has to be ungrouped before it is deleted. When an object was copied, this property was lost, so the library treated the copy of the SVG as a regular group and couldn’t delete it. I fixed this bug the same day.
+If the library’s data is lost in even one of these cases, the editor can no longer handle the object correctly. This happened with copying. While testing the first version of the infographic editor, a QA engineer found a bug: a copied SVG image couldn’t be deleted. In FabricJS an SVG image is a group of objects. The library used the `format` property to distinguish it from a regular group, which must be ungrouped before it’s deleted. When an object was copied, this property was lost, so the library treated the copy of the SVG as a regular group and couldn’t delete it. I fixed this bug the same day.
 
 To keep the library’s data from being lost, the saved editor state, the change history, templates and the clipboard all use one serialization mechanism. Objects are saved to JSON and restored from it with the same list of custom properties.
 
@@ -85,7 +85,7 @@ The editor works with four coordinate systems at once. The positions of the mont
 
 ![Two diagrams of the same scene before and after the browser window gets wider. In both, the montage area, an object with the coordinates left: 312, top: 344 and a group are in the same places. Only the viewport frame around them has changed: its width has grown from 680 to 960](/images/work/image-editor/coordinate-systems.svg)
 
-Until 26 March 2026, the library re-centered the montage area every time the canvas size changed, and moved every object along with it. The canvas size changes together with the browser window, so every time the window was resized, the coordinates of all objects were recalculated. That is how those technical events ended up in the change history, and why the normalization was needed.
+Until 26 March 2026, the library re-centered the montage area every time the canvas size changed, and moved every object along with it. The canvas size changes together with the browser window, so every time the window was resized, the coordinates of all objects were recalculated. That is how those technical events were recorded in the change history, and why the normalization was needed.
 
 On 26 March 2026 I reworked this mechanism. Now, when the canvas size changes, the montage area and the objects stay where they are. Only the viewport moves, like a camera over the scene. Object coordinates are no longer recalculated, so a saved composition can’t change because the window was resized. The part of the normalization that kept these shifts out of the change history was no longer needed, and I removed it.
 
@@ -93,7 +93,7 @@ On 26 March 2026 I reworked this mechanism. Now, when the canvas size changes, t
 
 Early in development, before the first npm release, large images could be stored inside objects as base64: a string that contains the whole file. This string was saved in the editor state together with the object. Before every write to the history, the library serialized and compared the whole state, so large strings slowed down every save. In addition, the image was converted to base64 on the browser’s main thread, so import and export blocked the interface.
 
-In April 2025 I moved images to Blobs and object URLs: the editor state now holds a short URL that points to a file in the browser’s memory, not the content of the file. I also moved two operations to a Web Worker: resizing large images on import, and converting an image to base64 when the app needs a string. Now these operations don’t block the browser’s main thread. The browser keeps a file in memory as long as an object URL for it exists, so the library keeps track of the object URLs it creates and revokes them when the editor is destroyed.
+In April 2025 I moved images to Blobs and object URLs: the editor state now holds a short URL that points to a file in the browser’s memory, not the content of the file. I also moved two operations to a Web Worker: resizing large images on import, and converting an image to base64 when the app needs a string. Now these operations don’t block the browser’s main thread. The browser keeps a file in memory as long as an object URL for it exists, so the library stores the object URLs it creates and revokes them when the editor is destroyed.
 
 However, only the images that the app imported with the `importImage` method became Blobs. Images also get into the editor as part of a saved composition, and there are two ways to load one. In both, the composition is described in JSON, where each image is written as a URL or a base64 string. First, the app can pass a saved state in the `initialState` parameter when it creates the editor, and the editor opens with this composition. Second, the app can call the `templateManager.applyTemplate` method, which adds a template (a saved set of objects) to the montage area. This happens, for example, when the user chooses a template in the app’s interface.
 
@@ -123,7 +123,7 @@ When the user types, the shape gets wider until it reaches the width of the mont
 
 ### A template keeps its layout on a montage area of a different size
 
-The same template can be applied to montage areas of different sizes. If a template stored object coordinates in pixels, the objects would end up in the wrong places on an area of a different size.
+The same template can be applied to montage areas of different sizes. If a template stored object coordinates in pixels, the objects would be in the wrong places on an area of a different size.
 
 So a template stores object positions relative to the montage area, and for each axis it also stores an anchor point: the start, the center or the end. When the template is applied to an area of a different size, the library scales the objects to the new area and places them by their anchor points. For example, an object anchored to the end of the vertical axis stays at the bottom edge even if the montage area gets taller.
 
@@ -131,7 +131,7 @@ Bulk transfer of changes in the infographic editor is built on the same mechanis
 
 ### I got the idea for snapping while building infographic templates
 
-In the infographic editor, merchants get ready-made templates: the text and shapes in them are already in place, so a marketplace image doesn’t have to be built from scratch. I built these templates myself, right in the editor, from the designer’s Figma mockups. While doing this, I noticed that objects could only be placed by eye: I couldn’t see whether the edges of two shapes lined up or whether the gaps between them were equal. That way I couldn’t match a mockup exactly, and I would have had to redo each template many times.
+In the infographic editor, merchants get ready-made templates: the text and shapes in them are already in place, so a marketplace image doesn’t have to be built from scratch. I built these templates myself, right in the editor, from the designer’s Figma mockups. While doing this, I noticed that objects could only be placed by eye: I couldn’t see whether the edges of two shapes were aligned or whether the gaps between them were equal. That way I couldn’t match a mockup exactly, and I would have had to redo each template many times.
 
 I wanted the editor to help the way Canva does: an object snaps to the edge or center of a neighboring object, and the distances between objects are shown on screen. So in early December 2025 I added snapping, alignment guides and a measurement tool to the library, and in January 2026 I made snapping work during resizing too. At first I built this for myself, but then I decided that users would find it useful too.
 
@@ -149,7 +149,7 @@ I added cropping in May 2026. It is a separate temporary mode in which the user 
 
 I started writing unit tests with Jest in August 2025 and browser tests with Playwright in February 2026. The repository now has more than 2,000 Jest tests and more than 1,300 Playwright tests.
 
-For interactive actions, checking only the final state isn’t enough: some bugs show up in the middle of a drag or a resize. So the browser tests check intermediate states too. For example, one test narrows several shapes with a side handle and checks that the text in them wraps while the handle is still moving, not only after the mouse button is released.
+For interactive actions, checking only the final state isn’t enough: some bugs appear in the middle of a drag or a resize. So the browser tests check intermediate states too. For example, one test narrows several shapes with a side handle and checks that the text in them wraps while the handle is still moving, not only after the mouse button is released.
 
 ## Results
 
