@@ -1,5 +1,6 @@
 import { BLOG_PAGE_SIZE } from '../../shared/blog'
 import { canonicalPagePath } from '../../shared/seo'
+import { quizzes } from '../../shared/quiz/registry'
 
 /** Only the routing fields are needed from a validated content document. */
 interface RoutableDocument {
@@ -20,7 +21,7 @@ export function createPublicPaths({ projects, posts, recommendations }: {
   recommendations: readonly RoutableRecommendation[]
 }) {
   const paths: string[] = []
-  const staticPages = ['/', '/work', '/blog', '/recommendations', '/about', '/contact', '/privacy']
+  const staticPages = ['/', '/work', '/blog', '/recommendations', '/quizzes', ...quizzes.map(quiz => `/quizzes/${quiz.slug}`), '/about', '/contact', '/privacy']
 
   for (const locale of ['en', 'ru']) {
     const prefix = locale === 'ru' ? '/ru' : ''

@@ -5,7 +5,7 @@ export const messages = {
   en: {
     tagline: `${profile.headline_en} · Vue and TypeScript · Batumi, Georgia`, remote: 'Remote · B2B / EOR · Relocation', allWork: 'All work',
     collaboration: 'Working together',
-    home: 'Home', work: 'Portfolio', blog: 'Blog', about: 'About', contact: 'Contacts',
+    home: 'Home', work: 'Portfolio', quizzes: 'Quizzes', blog: 'Blog', about: 'About', contact: 'Contacts',
     skip: 'Skip to content', navigation: 'Main navigation', moreSections: 'Show more sections', firstSections: 'Back to the first sections',
     darkTheme: 'Dark theme', holidayDecorations: 'Holiday decorations', switchLanguage: 'Переключить на русский',
     available: 'Open to new opportunities',
@@ -41,7 +41,7 @@ export const messages = {
   ru: {
     tagline: `${profile.headline_ru} · Vue и TypeScript · Батуми, Грузия`, remote: 'Удалённо · B2B / EOR · Релокация', allWork: 'Все проекты',
     collaboration: 'Формат работы',
-    home: 'Главная', work: 'Портфолио', blog: 'Блог', about: 'Обо мне', contact: 'Контакты',
+    home: 'Главная', work: 'Портфолио', quizzes: 'Квизы', blog: 'Блог', about: 'Обо мне', contact: 'Контакты',
     skip: 'Перейти к содержимому', navigation: 'Основная навигация', moreSections: 'Показать остальные разделы', firstSections: 'Вернуться к первым разделам',
     darkTheme: 'Тёмная тема', holidayDecorations: 'Праздничное оформление', switchLanguage: 'Switch to English',
     available: 'Открыт к предложениям',

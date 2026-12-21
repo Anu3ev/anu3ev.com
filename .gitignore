@@ -38,3 +38,8 @@ public/icon-192.png
 public/icon-512.png
 public/images/social/
 public/images/responsive/
+
+# Quiz answer tests write each question's code here before running it
+tests/quiz/.generated/
+# Quiz questions in progress, merged into content/quizzes/<slug>.json before release
+content/quizzes/.parts/

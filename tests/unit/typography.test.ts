@@ -8,8 +8,8 @@ const WORD_JOINER = '\u2060'
 const NO_BREAK_SPACE = '\u00A0'
 const css = readFileSync('app/assets/css/main.css', 'utf8')
 
-/** Selectors allowed to set their own size: initials inside avatar circles and inline code. */
-const SIZE_EXCEPTIONS = ['.person-initials', '.case-mentions-faces .person-initials', '.recommendation-card-author .person-initials', '.prose code']
+/** Selectors allowed to set their own size: initials inside avatar circles and inline code (articles and quizzes). */
+const SIZE_EXCEPTIONS = ['.person-initials', '.case-mentions-faces .person-initials', '.recommendation-card-author .person-initials', '.prose code', '.quiz-inline-code']
 
 /** Every `selector { font-size: value }` whose value is not a type token. */
 function findRawFontSizes(source: string) {
