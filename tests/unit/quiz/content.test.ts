@@ -34,6 +34,15 @@ describe('quiz files', () => {
     expect(untested).toEqual([])
   })
 
+  it('keep code free of tokens the build replaces, so the page shows the code as written', () => {
+    // Nitro replaces `typeof window`, `process.env` and `import.meta.*` in every bundled module, the quiz JSON included.
+    const replaced = /typeof (?:window|document)|process\.(?:env|server|client)|import\.meta\./
+    const affected = parsedQuizzes.flatMap(quiz => quiz.questions.filter(question => question.code.some(file => replaced.test(file.source))).map(question => question.id))
+
+    expect(affected).toEqual([])
+    expect(replaced.test('const place = typeof window')).toBe(true)
+  })
+
   it('never name an option by its letter, because options are shuffled', () => {
     const lettered = parsedQuizzes.flatMap(quiz => quiz.questions.filter(question => [question.explanation, ...question.options.flatMap(option => option.why ? [option.why] : [])]
       .some(text => /\boptions? [A-D]\b|\b[A-D] is (?:right|wrong|correct)\b/.test(text.en))).map(question => question.id))

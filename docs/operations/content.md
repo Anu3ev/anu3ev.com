@@ -77,7 +77,7 @@ To add or change a question:
 
 1. Write it in `content/quizzes/<slug>.json`: an `id` in kebab-case, a `level` (`junior`, `middle`, `senior`), `topics` from the quiz's list, the complete code, 2 to 4 options with exactly one `"correct": true`, a `why` for each option, an `explanation`, at least one docs link and `verifiedWith` with the installed versions. Texts need `en` and `ru`; inline code goes in backticks.
 2. Add its answer test, `tests/quiz/<slug>/<id>.test.ts`. The helpers in `tests/quiz/support/question-files.ts` write the question's code from the JSON into a git-ignored folder, so the test runs exactly what the page shows.
-3. Run `pnpm check:content` and `pnpm test:quiz`. `pnpm check` fails when a question has no test or names a library version that is not installed.
+3. Run `pnpm check:content` and `pnpm test:quiz`. `pnpm check` fails when a question has no test or names a library version that is not installed. CI runs `pnpm test:quiz` as its own step; the Vercel build does not repeat it.
 
 A new quiz topic is one more JSON file plus its line in the registry. Work in progress can wait in `content/quizzes/.parts/<slug>/` (git-ignored): the answer-test helpers read those parts too, so they can be tested before they are merged into the quiz file.
 
