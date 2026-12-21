@@ -23,7 +23,8 @@ const paths = {
   snowflake: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4',
   check: 'm5 12 4 4L19 6',
   book: 'M5 3h14v18H5zM8 7h8M8 11h8M8 15h5',
-  quote: 'M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6'
+  quote: 'M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6',
+  quiz: 'M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5'
 }
 
 defineProps<{ name: keyof typeof paths }>()

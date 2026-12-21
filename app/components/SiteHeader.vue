@@ -11,6 +11,7 @@ const links = computed(
       { path: '/blog', label: copy.value.blog, icon: 'book' },
       { path: '/work', label: copy.value.work, icon: 'briefcase' },
       { path: '/recommendations', label: copy.value.recommendations, icon: 'quote' },
+      { path: '/quizzes', label: copy.value.quizzes, icon: 'quiz' },
       { path: '/contact', label: copy.value.contact, icon: 'mail' }
     ] as const
 )
