@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:quiz": "vitest run --config vitest.quiz.config.ts",
     "check:content": "tsx scripts/validate-content.ts",
-    "check": "pnpm check:content && pnpm lint && pnpm typecheck && pnpm test && pnpm test:quiz",
+    "check": "pnpm check:content && pnpm lint && pnpm typecheck && pnpm test",
     "social-image": "tsx scripts/build-social-image.ts",
     "case-cards": "tsx scripts/build-case-cards.ts",
     "diagram-fonts": "tsx scripts/embed-diagram-fonts.ts",

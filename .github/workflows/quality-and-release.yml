@@ -40,6 +40,10 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Validate content, lint, types and unit contracts
         run: pnpm check
+      # Runs every quiz question's own code on the installed versions. Kept out of `pnpm check`, which the Vercel
+      # build also runs: the deploy builds the commit this job has already tested.
+      - name: Prove every quiz answer
+        run: pnpm test:quiz
       - name: Generate production HTML and metadata
         run: pnpm build
       - name: Install Chromium and system dependencies
