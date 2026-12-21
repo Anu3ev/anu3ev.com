@@ -1,12 +1,12 @@
 import vueQuiz from '../../content/quizzes/vue.json' with { type: 'json' }
-import type { Quiz } from './schema'
+import { quizSchema, type Quiz } from './schema'
 
 /**
  * Every published quiz, in the order the quizzes page lists them. A new topic is one more JSON file here.
- * The files are checked against `quizSchema` by `pnpm check:content` and the unit tests; a JSON import types
- * enum fields such as `level` as plain strings, so the one cast to `Quiz` happens here, after that check.
+ * Each file is parsed with `quizSchema`, so a broken file fails the build and the prerender instead of a visitor's
+ * page, and the types come from the schema rather than from a cast of the imported JSON.
  */
-export const quizzes: readonly Quiz[] = [vueQuiz as Quiz]
+export const quizzes: readonly Quiz[] = [quizSchema.parse(vueQuiz)]
 
 /** The quiz with this slug, or `undefined` for an unknown address. */
 export function findQuiz(slug: string) {
