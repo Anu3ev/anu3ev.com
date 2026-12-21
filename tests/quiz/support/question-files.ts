@@ -89,6 +89,31 @@ export function typeCheckFolder(folder: string) {
   return { output: `${typeCheck.stdout}${typeCheck.stderr}`, status: typeCheck.status }
 }
 
+/** Vitest config for a child run: the question's spec files need SFC compilation and a DOM. */
+const childVitestConfig = `import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({ plugins: [vue()], test: { environment: 'jsdom', include: ['**/*.spec.{js,ts}', '**/*.test.{js,ts}'] } })
+`
+
+/**
+ * For questions whose code is itself a test file: writes the question (one variant) and runs its spec files in a
+ * separate Vitest process, exactly as a reader would run them. Only that way can a test prove `vi.mock` hoisting or a
+ * failing assertion. Vitest variables of the outer run are removed so the child starts as a normal run.
+ * Returns whether the child run passed and its whole output for the assertion message.
+ */
+export function runQuestionSpecs({ id, variant = 'as-shown', replacements = [], extraFiles = {} }: {
+  id: string
+  variant?: string
+  replacements?: SourceReplacement[]
+  extraFiles?: Record<string, string>
+}) {
+  const folder = writeQuestionFiles({ id, variant, replacements, extraFiles: { 'vitest.config.mjs': childVitestConfig, ...extraFiles } })
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('VITEST')))
+  const run = spawnSync(join(projectRoot, 'node_modules/.bin/vitest'), ['run', '--root', folder], { encoding: 'utf8', env, cwd: folder })
+  return { passed: run.status === 0, output: `${run.stdout}${run.stderr}` }
+}
+
 /** The text of one option: its code or its English text. */
 export function optionText({ id, optionId }: { id: string, optionId: string }) {
   const option = questionById(id).options.find(candidate => candidate.id === optionId)
