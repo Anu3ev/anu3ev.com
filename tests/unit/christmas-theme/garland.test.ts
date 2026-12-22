@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { LIGHT_STEP, MAX_STRANDS, createGarlandLayout, strandHooks } from '../../shared/christmas-garland'
+import { LIGHT_STEP, MAX_STRANDS, createGarlandLayout, strandHooks } from '../../../shared/christmas-theme/garland'
 
 /** The owner's 1920 px window minus the scrollbar: sidebar from 446 px, main column to 1458 px, header line at 77.5. */
 const WIDE = { viewportWidth: 1904, contentLeft: 446, contentRight: 1458, lineY: 77.5 }

@@ -1,7 +1,7 @@
 import type { z } from 'zod'
-import type { certificatesSchema, postSchema, profileSchema, projectSchema, recommendationSchema } from '../../shared/content-schema'
-import type { sitePagesSchema } from '../../shared/page-content'
-import { canonicalPagePath } from '../../shared/seo'
+import type { certificatesSchema, postSchema, profileSchema, projectSchema, recommendationSchema } from '../../shared/content/schema'
+import type { sitePagesSchema } from '../../shared/page-content/site-pages'
+import { canonicalPagePath } from '../../shared/seo/metadata'
 
 type Locale = 'en' | 'ru'
 type Project = z.output<typeof projectSchema>

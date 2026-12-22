@@ -1,4 +1,4 @@
-import { BLOG_PAGE_SIZE } from '../../shared/blog'
+import { BLOG_PAGE_SIZE } from '../../shared/blog/pagination'
 
 /** Rejects invalid external pagination inputs instead of silently returning duplicate or empty pages. */
 export function paginate<T>({ items, page, pageSize = BLOG_PAGE_SIZE }: { items: readonly T[], page: number, pageSize?: number }) {

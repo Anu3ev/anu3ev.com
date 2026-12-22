@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { createGarlandLayout, type GarlandLayout, type GarlandLight } from '~~/shared/christmas-garland'
+import { createGarlandLayout, type GarlandLayout, type GarlandLight } from '~~/shared/christmas-theme/garland'
 
 /** Light sizes and opacity at the far end of a strand, so long strands end softly. */
 const FADED_SIZE = 0.55

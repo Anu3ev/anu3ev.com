@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PostSummary } from '~/types/content'
-import { formatDay } from '~~/shared/page-content'
-import { typeset } from '~~/shared/typography'
+import { formatDay } from '~~/shared/page-content/site-pages'
+import { typeset } from '~~/shared/typography/typeset'
 
 const { post } = defineProps<{ post: PostSummary }>()
 const { copy, locale, localePath } = useLocale()

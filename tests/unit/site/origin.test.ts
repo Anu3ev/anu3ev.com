@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_SITE_ORIGIN, getSiteOrigin } from '../../shared/site'
+import { DEFAULT_SITE_ORIGIN, getSiteOrigin } from '../../../shared/site/origin'
 
 describe('public canonical origin', () => {
   it('uses the actual publication host by default and normalizes a trailing slash', () => {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getPostSummaries } from '~/queries/posts'
 import { paginate } from '~/utils/pagination'
-import { BLOG_PAGE_SIZE } from '~~/shared/blog'
+import { BLOG_PAGE_SIZE } from '~~/shared/blog/pagination'
 
 const props = defineProps<{ page: number }>()
 const route = useRoute()

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CHRISTMAS_THEME } from '~~/shared/christmas-theme'
+import { CHRISTMAS_THEME } from '~~/shared/christmas-theme/theme'
 
 const { copy, locale, localePath, alternatePath } = useLocale()
 </script>

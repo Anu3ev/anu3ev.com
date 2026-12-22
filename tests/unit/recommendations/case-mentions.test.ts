@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findCaseMentions, type MentionSource } from '../../shared/recommendations'
+import { findCaseMentions, type MentionSource } from '../../../shared/recommendations/case-mentions'
 
 /** A recommendation that mentions the editor case unless told otherwise. */
 function source(overrides: Partial<MentionSource> & { slug: string }): MentionSource {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import profile from '~~/content/settings/profile.json'
-import { formatExperiencePeriod } from '~~/shared/page-content'
-import { createCredentialSchemas } from '~~/shared/seo'
+import { formatExperiencePeriod } from '~~/shared/page-content/site-pages'
+import { createCredentialSchemas } from '~~/shared/seo/metadata'
 
 const { copy, locale } = useLocale()
 const siteContent = useSiteContent()

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getPostSummaries } from '~/queries/posts'
 import profile from '~~/content/settings/profile.json'
-import { typeset } from '~~/shared/typography'
+import { typeset } from '~~/shared/typography/typeset'
 
 const { locale, copy, localePath } = useLocale()
 const siteContent = useSiteContent()

@@ -1,5 +1,5 @@
-import { BLOG_PAGE_SIZE } from '../../shared/blog'
-import { canonicalPagePath } from '../../shared/seo'
+import { BLOG_PAGE_SIZE } from '../../shared/blog/pagination'
+import { canonicalPagePath } from '../../shared/seo/metadata'
 import { quizzes } from '../../shared/quiz/registry'
 
 /** Only the routing fields are needed from a validated content document. */

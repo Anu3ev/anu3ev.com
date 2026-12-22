@@ -1,5 +1,5 @@
 import certificatesFile from '~~/content/settings/certificates.json'
-import { certificatesSchema } from '~~/shared/content-schema'
+import { certificatesSchema } from '~~/shared/content/schema'
 
 /**
  * JSON imports widen enums to `string`, so the page reads certificates through their schema.

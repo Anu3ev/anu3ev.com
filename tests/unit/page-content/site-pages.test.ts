@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import pages from '../../content/settings/pages.json'
-import { formatExperiencePeriod, sitePagesSchema } from '../../shared/page-content'
+import pages from '../../../content/settings/pages.json'
+import { formatExperiencePeriod, sitePagesSchema } from '../../../shared/page-content/site-pages'
 
 describe('editable page content', () => {
   it('requires complete English and Russian settings and rejects unknown sections', () => {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { findCaseMentions } from '~~/shared/recommendations'
+import { findCaseMentions } from '~~/shared/recommendations/case-mentions'
 
 /** The case whose mentions to show; nothing renders when no published recommendation names it. */
 const { project } = defineProps<{ project: string }>()

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { typeset } from '~~/shared/typography'
+import { typeset } from '~~/shared/typography/typeset'
 import { getLinkNavigation } from '~/utils/links'
-import { caseSocialImagePath } from '~~/shared/seo'
-import { defaultSocialImagePath } from '~~/shared/positioning'
+import { caseSocialImagePath } from '~~/shared/seo/metadata'
+import { defaultSocialImagePath } from '~~/shared/positioning/headline'
 import profile from '~~/content/settings/profile.json'
 
 const route = useRoute()

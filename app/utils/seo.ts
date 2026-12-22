@@ -1,4 +1,4 @@
-import { canonicalPagePath } from '../../shared/seo'
+import { canonicalPagePath } from '../../shared/seo/metadata'
 
 /** These are the only link relations emitted by this site's page metadata. */
 interface PageHeadLink {

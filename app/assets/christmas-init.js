@@ -1,6 +1,6 @@
 /**
  * Applies the Christmas theme state before the first paint. `nuxt.config.ts` calls this function with the options built
- * by `createChristmasThemeHeadScript` in `shared/christmas-theme.ts`: the storage key and the yearly window as `MMDD`
+ * by `createChristmasThemeHeadScript` in `shared/christmas-theme/theme.ts`: the storage key and the yearly window as `MMDD`
  * numbers (`dateWindow: null` means every day). Out of season it sets nothing, so the page looks as usual. In season it
  * sets `data-christmas` to `off` when the visitor turned the decorations off this season, otherwise to `on`.
  * Storage can be blocked by the browser.

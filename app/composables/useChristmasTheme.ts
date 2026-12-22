@@ -1,4 +1,4 @@
-import { CHRISTMAS_STORAGE_KEY } from '~~/shared/christmas-theme'
+import { CHRISTMAS_STORAGE_KEY } from '~~/shared/christmas-theme/theme'
 
 /**
  * The visitor's holiday decorations state, shared by the switch and the decorations.

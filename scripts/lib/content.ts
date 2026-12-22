@@ -3,11 +3,11 @@ import { basename, join, resolve, sep } from 'node:path'
 import matter from 'gray-matter'
 import { parse as parseYaml } from 'yaml'
 import type { z } from 'zod'
-import { certificatesSchema, postSchema, profileSchema, projectSchema, recommendationSchema, slugSchema } from '../../shared/content-schema'
-import { getPublicationDate } from '../../shared/publication'
-import { sitePagesSchema } from '../../shared/page-content'
-import { applyPositioning, defaultSocialImagePath } from '../../shared/positioning'
-import { caseSocialImagePath } from '../../shared/seo'
+import { certificatesSchema, postSchema, profileSchema, projectSchema, recommendationSchema, slugSchema } from '../../shared/content/schema'
+import { getPublicationDate } from '../../shared/publication/date'
+import { sitePagesSchema } from '../../shared/page-content/site-pages'
+import { applyPositioning, defaultSocialImagePath } from '../../shared/positioning/headline'
+import { caseSocialImagePath } from '../../shared/seo/metadata'
 
 /** Parsed source document with its build-time publication decision. */
 interface ContentDocument<Metadata> {

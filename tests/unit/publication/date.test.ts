@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { getPublicationDate } from '../../shared/publication'
-import { postSchema, projectSchema } from '../../shared/content-schema'
+import { getPublicationDate } from '../../../shared/publication/date'
+import { postSchema, projectSchema } from '../../../shared/content/schema'
 
 describe('editorial publication boundary', () => {
   it('uses the owner’s calendar date rather than the UTC build runner’s date', () => {
@@ -15,7 +15,7 @@ describe('editorial publication boundary', () => {
   })
 
   it('requires route-safe slugs and keeps new documents unpublished by default', () => {
-    expect(postSchema.shape.slug.safeParse('../private').success).toBe(false)
+    expect(postSchema.shape.slug.safeParse('../../private').success).toBe(false)
     expect(postSchema.shape.slug.safeParse('page').success).toBe(false)
     expect(postSchema.shape.published.parse(undefined)).toBe(false)
   })

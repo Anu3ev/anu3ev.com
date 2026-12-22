@@ -1,5 +1,5 @@
 import { defineCollection, defineContentConfig } from '@nuxt/content'
-import { postSchema, projectSchema, recommendationSchema } from './shared/content-schema'
+import { postSchema, projectSchema, recommendationSchema } from './shared/content/schema'
 import { readContentInventory } from './scripts/lib/content'
 
 /** Exclusion happens before SQLite generation: filtering only UI queries would still ship drafts in the client database. */

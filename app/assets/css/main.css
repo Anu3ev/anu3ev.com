@@ -629,7 +629,7 @@ h1, h2, h3, p, li, dd { text-wrap: pretty; }
 }
 
 /*
- * Christmas theme (shared/christmas-theme.ts). Snow sits under all content: the page background is painted on :root, so z-index -1 stays above it.
+ * Christmas theme (shared/christmas-theme/theme.ts). Snow sits under all content: the page background is painted on :root, so z-index -1 stays above it.
  * The garland sits above the sidebar and below the phone tab bar. Each layer fades on its own: a shared fading wrapper would lift the snow above the text.
  * Only tokens change with the theme, so a theme click never redraws the garland.
  */

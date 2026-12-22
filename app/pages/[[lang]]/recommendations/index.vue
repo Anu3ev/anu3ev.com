@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatMonth } from '~~/shared/page-content'
+import { formatMonth } from '~~/shared/page-content/site-pages'
 
 const { locale, copy, localePath } = useLocale()
 const siteUrl = useSiteOrigin()

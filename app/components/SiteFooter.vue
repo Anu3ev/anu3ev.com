@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import profile from '~~/content/settings/profile.json'
-import { SOURCE_REPOSITORY } from '~~/shared/site'
+import { SOURCE_REPOSITORY } from '~~/shared/site/origin'
 
 const { copy, localePath, locale } = useLocale()
 const { buildYear } = useRuntimeConfig().public

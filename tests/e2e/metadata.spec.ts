@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures'
 import sharp from 'sharp'
 import { readContentInventory } from '../../scripts/lib/content'
-import { typesetSettings } from '../../shared/typography'
+import { typesetSettings } from '../../shared/typography/typeset'
 
 const inventory = readContentInventory()
 const article = inventory.posts.find(document => document.isPublic && document.metadata.locale === 'ru')

@@ -1,6 +1,6 @@
 import { createPageLinks } from '~/utils/seo'
-import { createPageSchemas, serializeJsonLd, type SeoAncestor } from '~~/shared/seo'
-import { defaultSocialImagePath } from '~~/shared/positioning'
+import { createPageSchemas, serializeJsonLd, type SeoAncestor } from '~~/shared/seo/metadata'
+import { defaultSocialImagePath } from '~~/shared/positioning/headline'
 import profile from '~~/content/settings/profile.json'
 
 /** Reactive metadata follows the current route when Nuxt reuses a page component. */

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatMonth } from '~~/shared/page-content'
+import { formatMonth } from '~~/shared/page-content/site-pages'
 
 const { copy, locale } = useLocale()
 const { featuredCertificates, otherCertificates } = useCertificates()
