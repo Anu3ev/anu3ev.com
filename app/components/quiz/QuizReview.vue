@@ -40,8 +40,8 @@ const review = computed(() => {
 
 const markLabel = computed(() => review.value && { right: quizCopy.value.markRight, wrong: quizCopy.value.markWrong, none: quizCopy.value.markNoAnswer }[review.value.mark])
 
-watch(() => props.index, () => nextTick(() => heading.value?.focus()))
-onMounted(() => heading.value?.focus())
+watch(() => props.index, () => nextTick(() => heading.value?.focus({ preventScroll: true })))
+onMounted(() => heading.value?.focus({ preventScroll: true }))
 </script>
 
 <template>

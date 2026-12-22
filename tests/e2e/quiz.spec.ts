@@ -74,6 +74,23 @@ test('instant mode locks each answer, shows why, and survives a reload', async (
   await expect(page.locator('.quiz-panel')).toBeVisible()
 })
 
+test('on a phone, every next question opens at the top with its heading in view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await startQuiz(page, { reveal: 'Right after each answer' })
+
+  for (let questionNumber = 2; questionNumber <= 3; questionNumber++) {
+    await page.locator('.quiz-option').first().click()
+    const next = page.getByRole('button', { name: 'Next question' })
+    await next.scrollIntoViewIfNeeded()
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+
+    await next.click()
+    await expect(page.getByText(new RegExp(`^Question ${questionNumber}$`))).toBeInViewport()
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+    await expect(page.locator('.quiz-question-head h2')).toBeFocused()
+  }
+})
+
 test('the result lists every question, opens the review and exports the answers as JSON', async ({ page }) => {
   await startQuiz(page, { reveal: 'Right after each answer' })
   const total = await answerAllInstantly(page)
