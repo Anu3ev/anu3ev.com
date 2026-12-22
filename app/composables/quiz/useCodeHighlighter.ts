@@ -1,4 +1,5 @@
 import type { HighlighterCore } from 'shiki/core'
+import { quizCodeThemes } from '~~/shared/quiz/code-themes'
 import type { QuizCodeFile } from '~~/shared/quiz/schema'
 
 /** Shiki grammar names for the quiz's code languages. */
@@ -13,7 +14,7 @@ let highlighterPromise: Promise<HighlighterCore> | undefined
 function loadHighlighter() {
   highlighterPromise ??= Promise.all([import('shiki/core'), import('shiki/engine/javascript')])
     .then(([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) => createHighlighterCore({
-      themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
+      themes: [import('shiki/themes/github-light-high-contrast.mjs'), import('shiki/themes/github-dark-default.mjs')],
       langs: [import('shiki/langs/vue.mjs'), import('shiki/langs/vue-html.mjs'), import('shiki/langs/javascript.mjs'), import('shiki/langs/typescript.mjs')],
       engine: createJavaScriptRegexEngine()
     }))
@@ -41,7 +42,7 @@ export function useCodeHighlighter(files: MaybeRefOrGetter<readonly QuizCodeFile
     if (isStale || !highlighter) return
     highlighted.value = currentFiles.map(file => highlighter.codeToHtml(file.source, {
       lang: grammarByLanguage[file.lang],
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: quizCodeThemes,
       defaultColor: false
     }))
   })
