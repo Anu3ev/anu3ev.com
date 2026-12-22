@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures'
-import { formatMonth } from '../../shared/page-content'
+import { formatMonth } from '../../shared/page-content/site-pages'
 import { readContentInventory } from '../../scripts/lib/content'
 
 const { certificates } = readContentInventory()
