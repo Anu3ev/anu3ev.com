@@ -42,7 +42,7 @@ function exportResults() {
   downloadJson({ fileName: `quiz-${props.quiz.slug}-${day}.json`, data: buildResultsExport({ quiz: props.quiz, run: props.run, locale: locale.value }) })
 }
 
-onMounted(() => heading.value?.focus())
+onMounted(() => heading.value?.focus({ preventScroll: true }))
 </script>
 
 <template>

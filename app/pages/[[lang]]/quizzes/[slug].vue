@@ -31,10 +31,27 @@ usePageSeo({
   }]
 })
 
-/** A new screen starts at the top of the page; the screen itself moves focus to its heading. */
-watch([screen, () => run.value?.currentIndex, reviewIndex], () => {
-  if (import.meta.client) window.scrollTo({ top: 0 })
-})
+/**
+ * Jumps to the top of the page at once. The site sets `html { scroll-behavior: smooth }`, and a smooth scroll can stop
+ * halfway on a phone: the code block changes height when its highlighting arrives, and iOS Safari ends a smooth
+ * scroll on such a layout change. An inline `auto` overrides the stylesheet for this one call in every browser.
+ * Chromium takes the behavior from the last computed style, so the style is recomputed before the scroll;
+ * without that the jump still animates.
+ */
+function jumpToTop() {
+  const root = document.documentElement
+  root.style.scrollBehavior = 'auto'
+  root.getBoundingClientRect()
+  window.scrollTo(0, 0)
+  root.style.removeProperty('scroll-behavior')
+}
+
+/**
+ * Every new question and every new screen opens from the top, so a phone shows the progress bar and the question
+ * instead of the old position under the Next button. The jump runs after the new content has rendered
+ * (`flush: 'post'`); the screen then focuses its heading with `preventScroll`, so focus does not scroll again.
+ */
+watch([screen, () => run.value?.currentIndex, reviewIndex], jumpToTop, { flush: 'post' })
 </script>
 
 <template>

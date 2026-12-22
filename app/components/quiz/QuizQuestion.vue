@@ -52,8 +52,8 @@ const navigator = computed(() => props.run.questionIds.map((id, position) => ({
 })))
 
 /** The heading takes focus on every new question, so keyboard and screen reader users start reading there. */
-watch(() => props.question.id, () => nextTick(() => heading.value?.focus()))
-onMounted(() => heading.value?.focus())
+watch(() => props.question.id, () => nextTick(() => heading.value?.focus({ preventScroll: true })))
+onMounted(() => heading.value?.focus({ preventScroll: true }))
 </script>
 
 <template>
