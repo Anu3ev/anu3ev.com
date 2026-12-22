@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { formatDay } from '~~/shared/page-content'
+import { formatDay } from '~~/shared/page-content/site-pages'
 import profile from '~~/content/settings/profile.json'
 
 const { copy, locale } = useLocale()

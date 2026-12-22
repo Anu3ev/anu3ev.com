@@ -1,8 +1,8 @@
 import pages from '~~/content/settings/pages.json'
 import profile from '~~/content/settings/profile.json'
-import type { SitePages } from '~~/shared/page-content'
-import { applyPositioning } from '~~/shared/positioning'
-import { typesetSettings } from '~~/shared/typography'
+import type { SitePages } from '~~/shared/page-content/site-pages'
+import { applyPositioning } from '~~/shared/positioning/headline'
+import { typesetSettings } from '~~/shared/typography/typeset'
 
 const positioned: SitePages = applyPositioning({ settings: pages, profile })
 const settings: SitePages = {

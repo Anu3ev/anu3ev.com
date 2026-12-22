@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import matter from 'gray-matter'
 import { readContentInventory } from '../../scripts/lib/content'
-import { certificatesSchema, profileSchema } from '../../shared/content-schema'
+import { certificatesSchema, profileSchema } from '../../shared/content/schema'
 
 /** Each spec owns one temporary repository; every scenario starts with fresh files. */
 const root = mkdtempSync(join(tmpdir(), 'anu3ev-content-'))

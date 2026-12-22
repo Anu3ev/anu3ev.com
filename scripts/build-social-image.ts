@@ -1,8 +1,8 @@
 import { mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import sharp from 'sharp'
-import { defaultSocialImagePath } from '../shared/positioning'
-import { profileSchema } from '../shared/content-schema'
+import { defaultSocialImagePath } from '../shared/positioning/headline'
+import { profileSchema } from '../shared/content/schema'
 
 /**
  * Draws the default social card with the current title. Run it by hand after changing the title and commit the result:

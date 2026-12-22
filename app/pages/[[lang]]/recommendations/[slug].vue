@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import profile from '~~/content/settings/profile.json'
-import { formatDay } from '~~/shared/page-content'
+import { formatDay } from '~~/shared/page-content/site-pages'
 
 const route = useRoute()
 const { locale, copy, localePath } = useLocale()

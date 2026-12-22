@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import { describe, expect, it, vi } from 'vitest'
-import { CHRISTMAS_STORAGE_KEY, createChristmasThemeHeadScript, parseMonthDay, type ChristmasThemeConfig } from '../../shared/christmas-theme'
+import { CHRISTMAS_STORAGE_KEY, createChristmasThemeHeadScript, parseMonthDay, type ChristmasThemeConfig } from '../../../shared/christmas-theme/theme'
 
 /** The exact file `nuxt.config.ts` inlines into the page head. */
-const INIT_SOURCE = readFileSync(new URL('../../app/assets/christmas-init.js', import.meta.url), 'utf8')
+const INIT_SOURCE = readFileSync(new URL('../../../app/assets/christmas-init.js', import.meta.url), 'utf8')
 const OWNER_WINDOW: ChristmasThemeConfig = { isActive: true, autoSchedule: { enabled: true, start: '12-08', end: '01-18' } }
 const MARCH_WINDOW: ChristmasThemeConfig = { isActive: true, autoSchedule: { enabled: true, start: '03-01', end: '03-10' } }
 const EVERY_DAY: ChristmasThemeConfig = { isActive: true, autoSchedule: { enabled: false, start: '12-08', end: '01-18' } }

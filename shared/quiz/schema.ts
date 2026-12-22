@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { slugSchema } from '../content-schema'
+import { slugSchema } from '../content/schema'
 
 /** Raised only when the JSON shape changes in a way old quiz files cannot follow. */
 export const QUIZ_SCHEMA_VERSION = 1

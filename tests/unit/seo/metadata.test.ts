@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { createPageLinks } from '../../app/utils/seo'
-import { createPublicPaths } from '../../scripts/lib/routes'
-import { canonicalPagePath, caseSocialImagePath, createCredentialSchemas, createPageSchemas, serializeJsonLd, socialImagePath } from '../../shared/seo'
+import { createPageLinks } from '../../../app/utils/seo'
+import { createPublicPaths } from '../../../scripts/lib/routes'
+import { canonicalPagePath, caseSocialImagePath, createCredentialSchemas, createPageSchemas, serializeJsonLd, socialImagePath } from '../../../shared/seo/metadata'
 
 const origin = 'https://portfolio.example.test'
 

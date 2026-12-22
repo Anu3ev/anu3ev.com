@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProjectSummary } from '~/types/content'
-import { PROJECT_IMAGE_WIDTHS, projectImagePath } from '~~/shared/images'
-import { typeset } from '~~/shared/typography'
+import { PROJECT_IMAGE_WIDTHS, projectImagePath } from '~~/shared/images/project-images'
+import { typeset } from '~~/shared/typography/typeset'
 
 const { project } = defineProps<{ project: ProjectSummary, featured?: boolean }>()
 const { copy, localePath, locale } = useLocale()

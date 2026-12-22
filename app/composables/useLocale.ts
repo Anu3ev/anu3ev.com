@@ -1,5 +1,5 @@
 import { messages } from '~/i18n/messages'
-import { canonicalPagePath } from '~~/shared/seo'
+import { canonicalPagePath } from '~~/shared/seo/metadata'
 
 /** Localizes stable routes without a mutable global singleton during static rendering. */
 export function useLocale() {

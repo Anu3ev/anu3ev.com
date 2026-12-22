@@ -1,8 +1,8 @@
 import { mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import sharp from 'sharp'
-import { profileSchema, projectSchema } from '../shared/content-schema'
-import { caseSocialImagePath } from '../shared/seo'
+import { profileSchema, projectSchema } from '../shared/content/schema'
+import { caseSocialImagePath } from '../shared/seo/metadata'
 import { readEditorialSource } from './lib/content'
 import { escapeXml } from './lib/xml'
 

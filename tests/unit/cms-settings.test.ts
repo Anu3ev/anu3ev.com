@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
 import { z } from 'zod'
 import pages from '../../content/settings/pages.json'
-import { recommendationSchema } from '../../shared/content-schema'
+import { recommendationSchema } from '../../shared/content/schema'
 
 const fieldNames = z.array(z.object({ name: z.string() }))
 const group = z.object({ name: z.string(), widget: z.enum(['object', 'list']), fields: z.array(z.unknown()) })

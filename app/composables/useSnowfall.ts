@@ -1,5 +1,5 @@
 import type { Ref } from 'vue'
-import { PHONE_BREAKPOINT } from '~~/shared/christmas-garland'
+import { PHONE_BREAKPOINT } from '~~/shared/christmas-theme/garland'
 
 /** Square CSS pixels per flake: one flake per 11 000 px² on wide screens, fewer on phones, where the tab bar blurs what is under it. */
 const FLAKE_AREA = 11_000

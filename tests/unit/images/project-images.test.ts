@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PROJECT_IMAGE_WIDTHS, projectImagePath } from '../../shared/images'
+import { PROJECT_IMAGE_WIDTHS, projectImagePath } from '../../../shared/images/project-images'
 
 describe('responsive image asset contract', () => {
   it('keeps mobile widths small and separates the generated assets of both languages', () => {

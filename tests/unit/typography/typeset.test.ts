@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { formatDay, formatExperiencePeriod, formatMonth } from '../../shared/page-content'
-import { typeset, typesetMarkdownNodes, typesetSettings } from '../../shared/typography'
+import { formatDay, formatExperiencePeriod, formatMonth } from '../../../shared/page-content/site-pages'
+import { typeset, typesetMarkdownNodes, typesetSettings } from '../../../shared/typography/typeset'
 
 const WORD_JOINER = '\u2060'
 const NO_BREAK_SPACE = '\u00A0'

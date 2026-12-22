@@ -2,7 +2,7 @@ import { mkdirSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import sharp from 'sharp'
 import { readContentInventory } from './lib/content'
-import { PROJECT_IMAGE_WIDTHS, projectImagePath } from '../shared/images'
+import { PROJECT_IMAGE_WIDTHS, projectImagePath } from '../shared/images/project-images'
 
 /** This directory is generator-owned; rerun this step after changing cover files in a running dev session. */
 const outputDirectory = 'public/images/responsive'

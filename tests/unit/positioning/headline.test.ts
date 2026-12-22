@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { applyPositioning, defaultSocialImagePath } from '../../shared/positioning'
-import profile from '../../content/settings/profile.json'
+import { applyPositioning, defaultSocialImagePath } from '../../../shared/positioning/headline'
+import profile from '../../../content/settings/profile.json'
 
 const forms = [profile.headline_en, profile.headline_ru, profile.headline_sentence_en, profile.headline_genitive_ru]
 

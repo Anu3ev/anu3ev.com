@@ -2,10 +2,10 @@ import tailwindcss from '@tailwindcss/vite'
 import { readFileSync } from 'node:fs'
 import { readContentInventory } from './scripts/lib/content'
 import { createPublicPaths } from './scripts/lib/routes'
-import { getSiteOrigin } from './shared/site'
-import { getPublicationDate } from './shared/publication'
-import { typesetMarkdownNodes } from './shared/typography'
-import { CHRISTMAS_THEME, createChristmasThemeHeadScript } from './shared/christmas-theme'
+import { getSiteOrigin } from './shared/site/origin'
+import { getPublicationDate } from './shared/publication/date'
+import { typesetMarkdownNodes } from './shared/typography/typeset'
+import { CHRISTMAS_THEME, createChristmasThemeHeadScript } from './shared/christmas-theme/theme'
 
 /** Public origin is a build-time setting so static metadata always matches the live host. */
 const siteUrl = getSiteOrigin(process.env.NUXT_PUBLIC_SITE_URL)

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { getPublicationDate } from '~~/shared/publication'
-import { formatDay } from '~~/shared/page-content'
-import { socialImagePath } from '~~/shared/seo'
-import { defaultSocialImagePath } from '~~/shared/positioning'
+import { getPublicationDate } from '~~/shared/publication/date'
+import { formatDay } from '~~/shared/page-content/site-pages'
+import { socialImagePath } from '~~/shared/seo/metadata'
+import { defaultSocialImagePath } from '~~/shared/positioning/headline'
 import profile from '~~/content/settings/profile.json'
 
 const route = useRoute()

@@ -5,8 +5,8 @@ import { z } from 'zod'
 import { readContentInventory } from './lib/content'
 import { createLlmsIndex, createPostMarkdown, createProjectMarkdown, createRecommendationMarkdown, markdownPath } from './lib/llms'
 import { createPublicPaths } from './lib/routes'
-import { canonicalPagePath, socialImagePath } from '../shared/seo'
-import { getSiteOrigin } from '../shared/site'
+import { canonicalPagePath, socialImagePath } from '../shared/seo/metadata'
+import { getSiteOrigin } from '../shared/site/origin'
 import { escapeXml } from './lib/xml'
 
 const { projects, posts, profile, pages, certificates, recommendations } = readContentInventory()
