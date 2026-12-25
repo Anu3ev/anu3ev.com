@@ -760,6 +760,92 @@
       }
     },
     {
+      "id": "watch-destructured-prop-directly-fails-build",
+      "level": "senior",
+      "topics": [
+        "watchers",
+        "props"
+      ],
+      "verifiedWith": {
+        "vue": "3.5.44"
+      },
+      "docs": [
+        {
+          "url": "https://vuejs.org/guide/components/props.html#passing-destructured-props-into-functions",
+          "title": {
+            "en": "Passing destructured props into functions",
+            "ru": "Передача деструктурированных пропсов в функции"
+          }
+        }
+      ],
+      "question": {
+        "en": "Vue 3.5, `<script setup>`, development build with Vite and `@vitejs/plugin-vue`. What happens when this component is built?",
+        "ru": "Vue 3.5, `<script setup>`, сборка для разработки через Vite и `@vitejs/plugin-vue`. Что произойдёт при сборке этого компонента?"
+      },
+      "code": [
+        {
+          "file": "QuantityLog.vue",
+          "lang": "vue",
+          "source": "<script setup>\nimport { watch } from 'vue'\n\nconst { quantity } = defineProps(['quantity'])\n\nwatch(quantity, (newQuantity) => {\n  console.log('quantity is now', newQuantity)\n})\n</script>\n\n<template>\n  <p>Quantity: {{ quantity }}</p>\n</template>"
+        }
+      ],
+      "shuffleOptions": true,
+      "options": [
+        {
+          "id": "logs-every-value",
+          "text": {
+            "en": "The build passes. The watcher logs every new value of `quantity`.",
+            "ru": "Сборка проходит. Вотчер выводит каждое новое значение `quantity`."
+          },
+          "correct": false,
+          "why": {
+            "en": "This is what the getter `() => quantity` does. Without the getter, the compiler stops.",
+            "ru": "Так работает геттер `() => quantity`. Без геттера компилятор останавливает сборку."
+          }
+        },
+        {
+          "id": "never-runs",
+          "text": {
+            "en": "The build passes. The watcher never runs, and Vue shows no message.",
+            "ru": "Сборка проходит. Вотчер ни разу не срабатывает, и Vue ничего не сообщает."
+          },
+          "correct": false,
+          "why": {
+            "en": "The compiler checks this call, so the build does not pass.",
+            "ru": "Компилятор проверяет этот вызов, поэтому сборка не проходит."
+          }
+        },
+        {
+          "id": "compile-error",
+          "text": {
+            "en": "The SFC compiler reports an error: a destructured prop can't be passed to `watch()` directly.",
+            "ru": "Компилятор SFC сообщает об ошибке: деструктурированный проп нельзя передавать в `watch()` напрямую."
+          },
+          "correct": true,
+          "why": {
+            "en": "The compiler turns `quantity` into `props.quantity`, a plain value, and stops the build.",
+            "ru": "Компилятор превращает `quantity` в `props.quantity`, то есть в обычное значение, и останавливает сборку."
+          }
+        },
+        {
+          "id": "runtime-warning",
+          "text": {
+            "en": "The build passes. At runtime, Vue warns `Invalid watch source` when the component is created.",
+            "ru": "Сборка проходит. При создании компонента Vue предупреждает `Invalid watch source`."
+          },
+          "correct": false,
+          "why": {
+            "en": "This would happen without the compiler check. The build stops before any code runs.",
+            "ru": "Так было бы без проверки компилятора. Сборка останавливается раньше, чем запускается код."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "With props destructure, the compiler turns `quantity` into `props.quantity`. `watch(props.quantity)` would get a plain value, not a reactive source, so the compiler stops with an error. Pass a getter: `watch(() => quantity, …)`.",
+        "ru": "При деструктуризации пропсов компилятор превращает `quantity` в `props.quantity`. `watch(props.quantity)` получил бы обычное значение, а не реактивный источник, поэтому компилятор останавливается с ошибкой. Передайте геттер: `watch(() => quantity, …)`."
+      }
+    },
+    {
       "id": "replacing-reactive-object-loses-reactivity",
       "level": "junior",
       "topics": [
@@ -888,6 +974,93 @@
       "explanation": {
         "en": "`product.price` is a nested ref, so Vue does not unwrap it. Destructure it into a top-level ref, or write `product.price.value * 2`.",
         "ru": "`product.price` — вложенный ref, и Vue его не распаковывает. Вынесите его в ref верхнего уровня или напишите `product.price.value * 2`."
+      }
+    },
+    {
+      "id": "composable-result-object-ref-not-unwrapped",
+      "level": "senior",
+      "topics": [
+        "composables",
+        "templates",
+        "reactivity"
+      ],
+      "verifiedWith": {
+        "vue": "3.5.44"
+      },
+      "docs": [
+        {
+          "url": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html#caveat-when-unwrapping-in-templates",
+          "title": {
+            "en": "Caveat when unwrapping in templates",
+            "ru": "Особенность распаковки в шаблонах"
+          }
+        },
+        {
+          "url": "https://vuejs.org/guide/reusability/composables.html#return-values",
+          "title": {
+            "en": "Composables: return values",
+            "ru": "Композаблы: возвращаемые значения"
+          }
+        }
+      ],
+      "question": {
+        "en": "Vue 3.5, `<script setup>`, development build. The component keeps the composable's result as one object. Nothing changes `count` after mount. What does the paragraph show?",
+        "ru": "Vue 3.5, `<script setup>`, сборка для разработки. Компонент хранит результат композабла одним объектом. После монтирования `count` никто не меняет. Что показывает абзац?"
+      },
+      "code": [
+        {
+          "file": "useCounter.js",
+          "lang": "js",
+          "source": "import { ref } from 'vue'\n\nexport function useCounter() {\n  const count = ref(1)\n\n  function increment() {\n    count.value++\n  }\n\n  return { count, increment }\n}"
+        },
+        {
+          "file": "CounterBadge.vue",
+          "lang": "vue",
+          "source": "<script setup>\nimport { useCounter } from './useCounter.js'\n\nconst counter = useCounter()\n</script>\n\n<template>\n  <p>Next: {{ counter.count + 1 }}</p>\n</template>"
+        }
+      ],
+      "shuffleOptions": true,
+      "options": [
+        {
+          "id": "next-two",
+          "code": "Next: 2",
+          "correct": false,
+          "why": {
+            "en": "This is what `const { count } = useCounter()` shows: a top-level ref is unwrapped.",
+            "ru": "Так покажет `const { count } = useCounter()`: ref верхнего уровня распаковывается."
+          }
+        },
+        {
+          "id": "object-text",
+          "code": "Next: [object Object]1",
+          "correct": true,
+          "why": {
+            "en": "`counter.count` is still a ref object. `+` turns it into the string `[object Object]` and adds `1`.",
+            "ru": "`counter.count` остаётся объектом ref. `+` превращает его в строку `[object Object]` и дописывает `1`."
+          }
+        },
+        {
+          "id": "next-eleven",
+          "code": "Next: 11",
+          "correct": false,
+          "why": {
+            "en": "The ref does not become the string `'1'`. It becomes `[object Object]`.",
+            "ru": "Ref не превращается в строку `'1'`. Он становится строкой `[object Object]`."
+          }
+        },
+        {
+          "id": "nan",
+          "code": "Next: NaN",
+          "correct": false,
+          "why": {
+            "en": "`NaN` comes from `*` or `-`. With `+` and an object, JavaScript joins strings.",
+            "ru": "`NaN` получается при `*` или `-`. С `+` и объектом JavaScript склеивает строки."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "A template unwraps only top-level refs. Here the top-level value is `counter`, a plain object, so `counter.count` stays a ref. Destructure the result, `const { count } = useCounter()`, or wrap it in `reactive()`.",
+        "ru": "Шаблон распаковывает только ref верхнего уровня. Здесь на верхнем уровне `counter`, обычный объект, поэтому `counter.count` остаётся ref. Деструктурируйте результат, `const { count } = useCounter()`, или оберните его в `reactive()`."
       }
     },
     {
@@ -1228,6 +1401,89 @@
       }
     },
     {
+      "id": "composable-watcher-reads-dom-before-update",
+      "level": "senior",
+      "topics": [
+        "watchers",
+        "composables",
+        "lifecycle"
+      ],
+      "verifiedWith": {
+        "vue": "3.5.44"
+      },
+      "docs": [
+        {
+          "url": "https://vuejs.org/guide/essentials/watchers.html#callback-flush-timing",
+          "title": {
+            "en": "Callback flush timing",
+            "ru": "Когда вызывается колбэк"
+          }
+        }
+      ],
+      "question": {
+        "en": "Vue 3.5, `<script setup>`, development build. A watcher in a composable reads the list element. The user clicks the button once. What is logged?",
+        "ru": "Vue 3.5, `<script setup>`, сборка для разработки. Вотчер в композабле читает элемент списка. Пользователь один раз нажимает кнопку. Что выведется в консоль?"
+      },
+      "code": [
+        {
+          "file": "useItemCountLog.js",
+          "lang": "js",
+          "source": "import { watch } from 'vue'\n\nexport function useItemCountLog(getItemCount, listElement) {\n  watch(getItemCount, () => {\n    console.log(listElement.value.children.length)\n  })\n}"
+        },
+        {
+          "file": "ShoppingList.vue",
+          "lang": "vue",
+          "source": "<script setup>\nimport { ref, useTemplateRef } from 'vue'\nimport { useItemCountLog } from './useItemCountLog.js'\n\nconst items = ref(['Milk', 'Bread'])\nconst list = useTemplateRef('list')\n\nuseItemCountLog(() => items.value.length, list)\n\nfunction addEggs() {\n  items.value.push('Eggs')\n}\n</script>\n\n<template>\n  <ul ref=\"list\">\n    <li v-for=\"item in items\" :key=\"item\">{{ item }}</li>\n  </ul>\n  <button type=\"button\" @click=\"addEggs\">Add eggs</button>\n</template>"
+        }
+      ],
+      "shuffleOptions": true,
+      "options": [
+        {
+          "id": "three",
+          "code": "3",
+          "correct": false,
+          "why": {
+            "en": "This is what `{ flush: 'post' }` logs: the callback runs after the DOM update.",
+            "ru": "`3` выведет вариант с `{ flush: 'post' }`: колбэк вызывается после обновления DOM."
+          }
+        },
+        {
+          "id": "two",
+          "code": "2",
+          "correct": true,
+          "why": {
+            "en": "By default, the callback runs before the component's DOM update, so the list still has 2 items.",
+            "ru": "По умолчанию колбэк вызывается до обновления DOM компонента, поэтому в списке ещё 2 элемента."
+          }
+        },
+        {
+          "id": "zero",
+          "code": "0",
+          "correct": false,
+          "why": {
+            "en": "The list is rendered at mount, so it already has 2 items.",
+            "ru": "Список отрисован при монтировании, поэтому в нём уже 2 элемента."
+          }
+        },
+        {
+          "id": "null-error",
+          "text": {
+            "en": "Nothing: `listElement.value` is `null`, so the watcher throws an error",
+            "ru": "Ничего: `listElement.value` равен `null`, и вотчер бросает ошибку"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vue sets the template ref at mount, before any click.",
+            "ru": "Vue заполняет ref шаблона при монтировании, до любого клика."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "By default, a watcher callback runs before the DOM update of the component that owns it. A watcher created in a composable during setup belongs to that component too. To read the updated DOM, pass `{ flush: 'post' }`.",
+        "ru": "По умолчанию колбэк вотчера вызывается до обновления DOM компонента, которому принадлежит вотчер. Вотчер, созданный в композабле во время setup, тоже принадлежит этому компоненту. Чтобы прочитать обновлённый DOM, передайте `{ flush: 'post' }`."
+      }
+    },
+    {
       "id": "getter-returning-same-array-is-shallow",
       "level": "middle",
       "topics": [
@@ -1299,6 +1555,97 @@
       "explanation": {
         "en": "`splice` changes the elements and the length of the same array. A getter that returns that array sees no change. The other two getters read something that changed.",
         "ru": "`splice` меняет элементы и длину того же массива. Геттер, который возвращает сам массив, изменений не видит, а два других читают то, что изменилось."
+      }
+    },
+    {
+      "id": "watch-getter-returning-reactive-object-not-deep",
+      "level": "senior",
+      "topics": [
+        "watchers",
+        "composables"
+      ],
+      "verifiedWith": {
+        "vue": "3.5.44"
+      },
+      "docs": [
+        {
+          "url": "https://vuejs.org/guide/essentials/watchers.html#deep-watchers",
+          "title": {
+            "en": "Deep watchers",
+            "ru": "Глубокие вотчеры"
+          }
+        }
+      ],
+      "question": {
+        "en": "Vue 3.5, `<script setup>`, development build. A composable watches a getter that returns a reactive object. The user clicks the button once. How many times is `filters changed` logged?",
+        "ru": "Vue 3.5, `<script setup>`, сборка для разработки. Композабл следит за геттером, который возвращает реактивный объект. Пользователь один раз нажимает кнопку. Сколько раз выведется `filters changed`?"
+      },
+      "code": [
+        {
+          "file": "useFilterLog.js",
+          "lang": "js",
+          "source": "import { watch } from 'vue'\n\nexport function useFilterLog(getFilters) {\n  watch(getFilters, () => {\n    console.log('filters changed')\n  })\n}"
+        },
+        {
+          "file": "ProductFilters.vue",
+          "lang": "vue",
+          "source": "<script setup>\nimport { reactive } from 'vue'\nimport { useFilterLog } from './useFilterLog.js'\n\nconst filters = reactive({ color: 'red', size: 'M' })\n\nuseFilterLog(() => filters)\n\nfunction chooseLargeBlue() {\n  filters.color = 'blue'\n  filters.size = 'L'\n}\n</script>\n\n<template>\n  <p>{{ filters.color }} {{ filters.size }}</p>\n  <button type=\"button\" @click=\"chooseLargeBlue\">Large blue</button>\n</template>"
+        }
+      ],
+      "shuffleOptions": true,
+      "options": [
+        {
+          "id": "one-time",
+          "text": {
+            "en": "1 time",
+            "ru": "1 раз"
+          },
+          "correct": false,
+          "why": {
+            "en": "This is what `useFilterLog(filters)` logs: a reactive object passed directly is watched deeply, and both changes give one call.",
+            "ru": "Один раз выведет `useFilterLog(filters)`: реактивный объект, переданный напрямую, отслеживается глубоко, а два изменения дают один вызов."
+          }
+        },
+        {
+          "id": "two-times",
+          "text": {
+            "en": "2 times: once for each change",
+            "ru": "2 раза: по разу на каждое изменение"
+          },
+          "correct": false,
+          "why": {
+            "en": "Even a deep watcher calls the callback once for both changes in one click.",
+            "ru": "Даже глубокий вотчер вызывает колбэк один раз на оба изменения за один клик."
+          }
+        },
+        {
+          "id": "zero-times",
+          "text": {
+            "en": "0 times",
+            "ru": "0 раз"
+          },
+          "correct": true,
+          "why": {
+            "en": "After the click, the getter returns the same object, so the callback does not run.",
+            "ru": "После клика геттер возвращает тот же объект, поэтому колбэк не вызывается."
+          }
+        },
+        {
+          "id": "three-times",
+          "text": {
+            "en": "3 times: once on mount and once for each change",
+            "ru": "3 раза: при монтировании и по разу на каждое изменение"
+          },
+          "correct": false,
+          "why": {
+            "en": "`watch` is lazy: it does not run on mount.",
+            "ru": "`watch` ленивый: при монтировании он не срабатывает."
+          }
+        }
+      ],
+      "explanation": {
+        "en": "A watcher on a getter that returns a reactive object runs only when the getter returns a different object. Pass the reactive object itself, or add `{ deep: true }`.",
+        "ru": "Вотчер на геттер, который возвращает реактивный объект, срабатывает, только когда геттер вернёт другой объект. Передайте сам реактивный объект или добавьте `{ deep: true }`."
       }
     },
     {
